@@ -109,7 +109,7 @@ class SemanticTextProcessor(BaseProcessor):
     
     def classify_text_by_similarity(self, text: str, category_descriptions: Dict[str, str]) -> Tuple[str, float, Dict[str, float]]:
         """
-        根据相似度对文本进行分类 (from original script lines 323-348)
+        使用 Qwen-7B 模型根据语义相似度对文本进行分类
         
         Args:
             text: 待分类的文本
@@ -117,25 +117,79 @@ class SemanticTextProcessor(BaseProcessor):
                                  category是类别名，description是该类别的描述文本
         
         Returns:
-            tuple: (最佳匹配的类别, 最佳匹配的相似度, 所有类别的相似度字典)
+            tuple: (最佳匹配的类别, 最佳匹配的置信度, 所有类别的置信度字典)
         """
-
-        #TODO: text是比较杂乱的 可能包含很多句话  需要进行一次双向映射针对这里的description的每一个 找到text里面的以逗号分隔的一句话 来正确得出这个text相对于这个category description的真正分数
         if not category_descriptions:
             return "", 0.0, {}
-        
-        # 计算每个类别的相似度
-        similarities = {}
-        for category, description in category_descriptions.items():
-            similarity = self.get_embedding_similarity(text, description)
-            similarities[category] = similarity
-        
-        # 找出相似度最高的类别
-        if similarities:
-            best_category = max(similarities.items(), key=lambda x: x[1])
-            return best_category[0], best_category[1], similarities
-        
-        return "", 0.0, similarities
+            
+        try:
+            # 初始化 Qwen tokenizer 和 model
+            from transformers import AutoTokenizer, AutoModelForCausalLM
+            import torch
+            
+            tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen-7B", trust_remote_code=True)
+            model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen-7B", device_map="auto", trust_remote_code=True)
+            model.eval()
+            
+            # 构建 prompt 模板
+            prompt_template = """请分析以下医疗报告文本，判断其是否属于给定的类别。
+            
+医疗报告：
+{text}
+
+类别描述：
+{category}: {description}
+
+请仔细分析报告内容是否符合该类别的描述，并给出判断结果。只需回答"是"或"否"。
+
+判断结果："""
+            
+            # 计算每个类别的置信度
+            confidences = {}
+            for category, description in category_descriptions.items():
+                # 构建完整的 prompt
+                prompt = prompt_template.format(
+                    text=text,
+                    category=category,
+                    description=description
+                )
+                
+                # 生成回答
+                inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+                with torch.no_grad():
+                    outputs = model.generate(
+                        **inputs,
+                        max_new_tokens=10,
+                        temperature=0.1,
+                        top_p=0.7,
+                        repetition_penalty=1.1
+                    )
+                response = tokenizer.decode(outputs[0][inputs.input_ids.shape[1]:], skip_special_tokens=True).strip()
+                
+                # 将回答转换为置信度分数
+                confidence = 1.0 if "是" in response else 0.0
+                confidences[category] = confidence
+            
+            # 找出置信度最高的类别
+            if confidences:
+                best_category = max(confidences.items(), key=lambda x: x[1])
+                return best_category[0], best_category[1], confidences
+                
+            return "", 0.0, confidences
+            
+        except Exception as e:
+            print(f"Qwen model classification error: {str(e)}")
+            # 发生错误时回退到原始的 embedding 相似度方法
+            similarities = {}
+            for category, description in category_descriptions.items():
+                similarity = self.get_embedding_similarity(text, description)
+                similarities[category] = similarity
+            
+            if similarities:
+                best_category = max(similarities.items(), key=lambda x: x[1])
+                return best_category[0], best_category[1], similarities
+            
+            return "", 0.0, similarities
     
     def process_category_text(self, text: str, use_slash_format: bool = False) -> Dict[str, str]:
         """
