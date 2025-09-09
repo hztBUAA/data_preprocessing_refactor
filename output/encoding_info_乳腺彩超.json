@@ -1,0 +1,79 @@
+{
+  "左乳结节": {
+    "mapping": {
+      "有": 1
+    },
+    "categories": [
+      "有"
+    ],
+    "descriptions": {
+      "有": "左乳结节，左乳多发结节，左乳实性结节"
+    }
+  },
+  "右乳结节": {
+    "mapping": {
+      "有": 1
+    },
+    "categories": [
+      "有"
+    ],
+    "descriptions": {
+      "有": "右乳结节，右乳实性结节，右乳低回声结节"
+    }
+  },
+  "双乳结节": {
+    "mapping": {
+      "有": 1
+    },
+    "categories": [
+      "有"
+    ],
+    "descriptions": {
+      "有": "双乳结节，双侧乳腺结节"
+    }
+  },
+  "乳腺实性包块": {
+    "mapping": {
+      "有": 1
+    },
+    "categories": [
+      "有"
+    ],
+    "descriptions": {
+      "有": "实性占位，实性包块，低回声团"
+    }
+  },
+  "导管扩张": {
+    "mapping": {
+      "有": 1
+    },
+    "categories": [
+      "有"
+    ],
+    "descriptions": {
+      "有": "导管扩张，乳腺导管不均扩张"
+    }
+  },
+  "乳腺结构不均": {
+    "mapping": {
+      "有": 1
+    },
+    "categories": [
+      "有"
+    ],
+    "descriptions": {
+      "有": "腺体回声不均，腺体增生，脂肪瘤"
+    }
+  },
+  "BI-RADS分级": {
+    "mapping": {
+      "BI-RADS 1～5": 1
+    },
+    "categories": [
+      "BI-RADS 1～5"
+    ],
+    "descriptions": {
+      "BI-RADS 1～5": "可提取最高等级作为结构变量或单独分析"
+    }
+  }
+}

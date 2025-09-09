@@ -1,0 +1,2 @@
+timestamp,code_date,text,variable,result,similarity,all_similarities,category_descriptions,is_mapped
+2025-08-26T15:33:32.643582,20230612,test text,test_semantic_var,test_result,0.85,{'test': 0.85},{'test': 'test description'},True

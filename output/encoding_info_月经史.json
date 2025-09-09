@@ -1,0 +1,32 @@
+{
+  "初潮年龄": {
+    "mapping": {},
+    "categories": [],
+    "descriptions": {}
+  },
+  "月经周期_最短": {
+    "mapping": {},
+    "categories": [],
+    "descriptions": {}
+  },
+  "月经周期_最长": {
+    "mapping": {},
+    "categories": [],
+    "descriptions": {}
+  },
+  "每次月经_最短": {
+    "mapping": {},
+    "categories": [],
+    "descriptions": {}
+  },
+  "每次月经_最长": {
+    "mapping": {},
+    "categories": [],
+    "descriptions": {}
+  },
+  "月经是否规律": {
+    "mapping": {},
+    "categories": [],
+    "descriptions": {}
+  }
+}

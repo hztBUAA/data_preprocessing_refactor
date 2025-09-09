@@ -1,0 +1,504 @@
+2025-08-26 11:05:09,953 - data_preprocessing.error - ERROR - 数据预处理管道: 组件初始化失败: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'LoggingManager'
+Exception: (<class 'TypeError'>, TypeError("argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'LoggingManager'"), <traceback object at 0x7f91dc020f40>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/main.py", line 69, in _initialize_components
+    self.checkpoint_manager = CheckpointManager(self.logger)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/utils/checkpoint_manager.py", line 36, in __init__
+    self.temp_dir = Path(temp_dir)
+                    ^^^^^^^^^^^^^^
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/pathlib.py", line 1162, in __init__
+    super().__init__(*args)
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/pathlib.py", line 373, in __init__
+    raise TypeError(
+TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'LoggingManager'
+2025-08-26 11:05:09,963 - data_preprocessing.error - ERROR - 数据预处理管道: 处理过程中出现错误: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'LoggingManager'
+Exception: (<class 'TypeError'>, TypeError("argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'LoggingManager'"), <traceback object at 0x7f91dbfd6180>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/main.py", line 337, in run
+    self._initialize_components()
+  File "/home/ubuntu/data_preprocessing_refactor/src/main.py", line 69, in _initialize_components
+    self.checkpoint_manager = CheckpointManager(self.logger)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/utils/checkpoint_manager.py", line 36, in __init__
+    self.temp_dir = Path(temp_dir)
+                    ^^^^^^^^^^^^^^
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/pathlib.py", line 1162, in __init__
+    super().__init__(*args)
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/pathlib.py", line 373, in __init__
+    raise TypeError(
+TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'LoggingManager'
+2025-08-26 11:05:09,964 - data_preprocessing.error - ERROR - 请检查temp目录中的中间结果文件以恢复进度
+Exception: False
+2025-08-26 11:05:50,270 - data_preprocessing.error - ERROR - 数据预处理管道: 组件初始化失败: 'checkpoint_save_interval'
+Exception: (<class 'KeyError'>, KeyError('checkpoint_save_interval'), <traceback object at 0x7f9e2195ce40>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/main.py", line 75, in _initialize_components
+    self.numeric_categorical_processor = NumericCategoricalProcessor(
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/numeric_categorical_processor.py", line 32, in __init__
+    super().__init__(logger, checkpoint_manager, resource_monitor, "NumericCategorical")
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/base_processor.py", line 41, in __init__
+    self.checkpoint_save_interval = PROCESSING_CONFIG['checkpoint_save_interval']
+                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'checkpoint_save_interval'
+2025-08-26 11:05:50,271 - data_preprocessing.error - ERROR - 数据预处理管道: 处理过程中出现错误: 'checkpoint_save_interval'
+Exception: (<class 'KeyError'>, KeyError('checkpoint_save_interval'), <traceback object at 0x7f9e21a47740>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/main.py", line 337, in run
+    self._initialize_components()
+  File "/home/ubuntu/data_preprocessing_refactor/src/main.py", line 75, in _initialize_components
+    self.numeric_categorical_processor = NumericCategoricalProcessor(
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/numeric_categorical_processor.py", line 32, in __init__
+    super().__init__(logger, checkpoint_manager, resource_monitor, "NumericCategorical")
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/base_processor.py", line 41, in __init__
+    self.checkpoint_save_interval = PROCESSING_CONFIG['checkpoint_save_interval']
+                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'checkpoint_save_interval'
+2025-08-26 11:05:50,272 - data_preprocessing.error - ERROR - 请检查temp目录中的中间结果文件以恢复进度
+Exception: False
+2025-08-26 13:20:03,806 - data_preprocessing.error - ERROR - 优雅关闭过程中出错: [Errno 5] Input/output error
+Exception: (<class 'OSError'>, OSError(5, 'Input/output error'), <traceback object at 0x7f473d2efc40>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/utils/resource_monitor.py", line 100, in handle_shutdown_signal
+    handler.flush()
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/logging/__init__.py", line 1144, in flush
+    self.stream.flush()
+OSError: [Errno 5] Input/output error
+2025-08-26 14:10:04,484 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 泌尿系统彩超: Length of values (1207) does not match length of index (10)
+Exception: (<class 'ValueError'>, ValueError('Length of values (1207) does not match length of index (10)'), <traceback object at 0x7fad4ea5fb40>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 450, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 376, in process_description_column
+    df_result[f"{var_name}"] = values
+    ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/frame.py", line 4311, in __setitem__
+    self._set_item(key, value)
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/frame.py", line 4524, in _set_item
+    value, refs = self._sanitize_column(value)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/frame.py", line 5266, in _sanitize_column
+    com.require_length_match(value, self.index)
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/common.py", line 573, in require_length_match
+    raise ValueError(
+ValueError: Length of values (1207) does not match length of index (10)
+2025-08-26 14:10:31,122 - data_preprocessing.error - ERROR - 数据预处理管道: 显示处理统计失败: 'LoggingManager' object has no attribute 'get_encoding_logs'
+Exception: (<class 'AttributeError'>, AttributeError("'LoggingManager' object has no attribute 'get_encoding_logs'"), <traceback object at 0x7fad4d152f40>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/main.py", line 282, in _display_processing_statistics
+    encoding_logs = self.logger.get_encoding_logs()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'LoggingManager' object has no attribute 'get_encoding_logs'. Did you mean: 'add_encoding_log'?
+2025-08-26 14:18:57,649 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 泌尿系统彩超: Length of values (1207) does not match length of index (10)
+Exception: (<class 'ValueError'>, ValueError('Length of values (1207) does not match length of index (10)'), <traceback object at 0x7fc2a1f4c500>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 452, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    df_result[f"{var_name}"] = values
+    ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/frame.py", line 4311, in __setitem__
+    self._set_item(key, value)
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/frame.py", line 4524, in _set_item
+    value, refs = self._sanitize_column(value)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/frame.py", line 5266, in _sanitize_column
+    com.require_length_match(value, self.index)
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/common.py", line 573, in require_length_match
+    raise ValueError(
+ValueError: Length of values (1207) does not match length of index (10)
+2025-08-26 14:19:23,770 - data_preprocessing.error - ERROR - 数据预处理管道: 显示处理统计失败: 'LoggingManager' object has no attribute 'get_encoding_logs'
+Exception: (<class 'AttributeError'>, AttributeError("'LoggingManager' object has no attribute 'get_encoding_logs'"), <traceback object at 0x7fc3b68d7440>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/main.py", line 282, in _display_processing_statistics
+    encoding_logs = self.logger.get_encoding_logs()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'LoggingManager' object has no attribute 'get_encoding_logs'. Did you mean: 'add_encoding_log'?
+2025-08-26 14:23:48,369 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 泌尿系统彩超: Length of values (1207) does not match length of index (10)
+Exception: (<class 'ValueError'>, ValueError('Length of values (1207) does not match length of index (10)'), <traceback object at 0x7fefa600bb80>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 452, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    df_result[f"{var_name}"] = values
+    ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/frame.py", line 4311, in __setitem__
+    self._set_item(key, value)
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/frame.py", line 4524, in _set_item
+    value, refs = self._sanitize_column(value)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/frame.py", line 5266, in _sanitize_column
+    com.require_length_match(value, self.index)
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/common.py", line 573, in require_length_match
+    raise ValueError(
+ValueError: Length of values (1207) does not match length of index (10)
+2025-08-26 14:24:15,238 - data_preprocessing.error - ERROR - 数据预处理管道: 显示处理统计失败: 'LoggingManager' object has no attribute 'get_encoding_logs'
+Exception: (<class 'AttributeError'>, AttributeError("'LoggingManager' object has no attribute 'get_encoding_logs'"), <traceback object at 0x7fefa42cf140>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/main.py", line 282, in _display_processing_statistics
+    encoding_logs = self.logger.get_encoding_logs()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'LoggingManager' object has no attribute 'get_encoding_logs'. Did you mean: 'add_encoding_log'?
+2025-08-26 15:19:11,386 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 泌尿系统彩超: Length of values (1207) does not match length of index (10)
+Exception: (<class 'ValueError'>, ValueError('Length of values (1207) does not match length of index (10)'), <traceback object at 0x7fe4bc629f00>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 382, in process_description_column
+    df_result[f"{var_name}"] = values
+    ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/frame.py", line 4311, in __setitem__
+    self._set_item(key, value)
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/frame.py", line 4524, in _set_item
+    value, refs = self._sanitize_column(value)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/frame.py", line 5266, in _sanitize_column
+    com.require_length_match(value, self.index)
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/common.py", line 573, in require_length_match
+    raise ValueError(
+ValueError: Length of values (1207) does not match length of index (10)
+2025-08-26 15:19:36,811 - data_preprocessing.error - ERROR - 数据预处理管道: 显示处理统计失败: 'LoggingManager' object has no attribute 'get_encoding_logs'
+Exception: (<class 'AttributeError'>, AttributeError("'LoggingManager' object has no attribute 'get_encoding_logs'"), <traceback object at 0x7fe4ba8d3f80>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/main.py", line 282, in _display_processing_statistics
+    encoding_logs = self.logger.get_encoding_logs()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'LoggingManager' object has no attribute 'get_encoding_logs'. Did you mean: 'add_encoding_log'?
+2025-08-26 15:24:58,346 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 泌尿系统彩超: Length of values (1207) does not match length of index (10)
+Exception: (<class 'ValueError'>, ValueError('Length of values (1207) does not match length of index (10)'), <traceback object at 0x7f777c50ad00>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 382, in process_description_column
+    df_result[f"{var_name}"] = values
+    ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/frame.py", line 4311, in __setitem__
+    self._set_item(key, value)
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/frame.py", line 4524, in _set_item
+    value, refs = self._sanitize_column(value)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/frame.py", line 5266, in _sanitize_column
+    com.require_length_match(value, self.index)
+  File "/home/ubuntu/.pyenv/versions/3.12.8/lib/python3.12/site-packages/pandas/core/common.py", line 573, in require_length_match
+    raise ValueError(
+ValueError: Length of values (1207) does not match length of index (10)
+2025-08-26 15:24:58,355 - data_preprocessing.error - ERROR - SemanticText: 处理过程中出现错误: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c421b40>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,360 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 外眼检查: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f7890cff800>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    raise e
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,365 - data_preprocessing.error - ERROR - SemanticText: 处理过程中出现错误: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c421c80>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,368 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 神经系统: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f786d0015c0>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    raise e
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,374 - data_preprocessing.error - ERROR - SemanticText: 处理过程中出现错误: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c421200>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,378 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 内科既往史: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f77ad3ea140>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    raise e
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,383 - data_preprocessing.error - ERROR - SemanticText: 处理过程中出现错误: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c420780>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,388 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 甲状腺触诊: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f77ad3ea640>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    raise e
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,392 - data_preprocessing.error - ERROR - SemanticText: 处理过程中出现错误: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c420480>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,396 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 外科既往史: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f77ad3ea640>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    raise e
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,401 - data_preprocessing.error - ERROR - SemanticText: 处理过程中出现错误: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c421b00>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,407 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 颈动脉彩超: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c420400>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    raise e
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,412 - data_preprocessing.error - ERROR - SemanticText: 处理过程中出现错误: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c4220c0>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,417 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 附件: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c539700>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    raise e
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,424 - data_preprocessing.error - ERROR - SemanticText: 处理过程中出现错误: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c539600>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,428 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 阴道: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c53b280>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    raise e
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,434 - data_preprocessing.error - ERROR - SemanticText: 处理过程中出现错误: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c53ad40>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,439 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 阴道B超: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c421ec0>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    raise e
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,444 - data_preprocessing.error - ERROR - SemanticText: 处理过程中出现错误: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c4221c0>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,449 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 乳腺彩超: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c539680>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    raise e
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,455 - data_preprocessing.error - ERROR - SemanticText: 处理过程中出现错误: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c53ab80>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,460 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 子宫: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c53b880>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    raise e
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,465 - data_preprocessing.error - ERROR - SemanticText: 处理过程中出现错误: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c53af00>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,470 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 妇科既往史: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c421000>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    raise e
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,475 - data_preprocessing.error - ERROR - SemanticText: 处理过程中出现错误: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c53b8c0>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,480 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 月经史: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c539580>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    raise e
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,485 - data_preprocessing.error - ERROR - SemanticText: 处理过程中出现错误: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c53bb80>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,490 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 心脏彩超: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c5399c0>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    raise e
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,496 - data_preprocessing.error - ERROR - SemanticText: 处理过程中出现错误: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c53a400>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:24:58,500 - data_preprocessing.error - ERROR - SemanticText: 处理错误 - 处理类别 牙周: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f777c421840>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 456, in process_data
+    df_processed = self.process_description_column(df_processed, df_vars_plain_text, category)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 378, in process_description_column
+    raise e
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:25:29,807 - data_preprocessing.error - ERROR - SemanticText: 处理过程中出现错误: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+Exception: (<class 'AttributeError'>, AttributeError("'CheckpointManager' object has no attribute 'check_shutdown_requested'"), <traceback object at 0x7f7198d02a00>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/processors/semantic_text_processor.py", line 303, in process_description_column
+    if self.resource_monitor.check_shutdown_requested():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CheckpointManager' object has no attribute 'check_shutdown_requested'
+2025-08-26 15:29:03,673 - data_preprocessing.error - ERROR - 数据预处理管道: 显示处理统计失败: 'LoggingManager' object has no attribute 'get_encoding_logs'
+Exception: (<class 'AttributeError'>, AttributeError("'LoggingManager' object has no attribute 'get_encoding_logs'"), <traceback object at 0x7fed5b798500>)
+Traceback (most recent call last):
+  File "/home/ubuntu/data_preprocessing_refactor/src/main.py", line 282, in _display_processing_statistics
+    encoding_logs = self.logger.get_encoding_logs()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'LoggingManager' object has no attribute 'get_encoding_logs'. Did you mean: 'add_encoding_log'?
+2025-08-26 15:30:31,388 - data_preprocessing.error - ERROR - Test error message
+Exception: False
+2025-08-26 15:31:47,087 - data_preprocessing.error - ERROR - Test error message
+Exception: False
+2025-08-26 15:32:57,339 - data_preprocessing.error - ERROR - Test error message
+Exception: False
+2025-08-26 15:33:32,643 - data_preprocessing.error - ERROR - Test error message
+Exception: False
+2025-08-29 04:11:02,357 - data_preprocessing.error - ERROR - 数据预处理管道: 显示处理统计失败: 'LoggingManager' object has no attribute 'get_encoding_logs'
+Exception: (<class 'AttributeError'>, AttributeError("'LoggingManager' object has no attribute 'get_encoding_logs'"), <traceback object at 0x7f85dd72aac0>)
+Traceback (most recent call last):
+  File "/root/data_preprocessing_refactor/src/main.py", line 282, in _display_processing_statistics
+    encoding_logs = self.logger.get_encoding_logs()
+AttributeError: 'LoggingManager' object has no attribute 'get_encoding_logs'

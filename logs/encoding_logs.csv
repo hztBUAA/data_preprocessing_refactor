@@ -1,0 +1,2 @@
+timestamp,code_date,variable,original_value,encoded_value,mapping_used,is_mapped
+2025-08-26T15:33:32.643509,20230612,test_var,test_value,1,test_mapping,True

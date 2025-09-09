@@ -1,0 +1,79 @@
+{
+  "子宫肌瘤病史": {
+    "mapping": {
+      "有": 1
+    },
+    "categories": [
+      "有"
+    ],
+    "descriptions": {
+      "有": "子宫肌瘤，子宫良性肿瘤"
+    }
+  },
+  "卵巢囊肿病史": {
+    "mapping": {
+      "有": 1
+    },
+    "categories": [
+      "有"
+    ],
+    "descriptions": {
+      "有": "卵巢囊肿，卵巢良性囊性病变"
+    }
+  },
+  "盆腔炎性疾病史": {
+    "mapping": {
+      "有": 1
+    },
+    "categories": [
+      "有"
+    ],
+    "descriptions": {
+      "有": "盆腔炎，附件炎，输卵管炎"
+    }
+  },
+  "宫颈疾病史": {
+    "mapping": {
+      "有": 1
+    },
+    "categories": [
+      "有"
+    ],
+    "descriptions": {
+      "有": "宫颈炎，宫颈息肉，CIN病变，HPV感染"
+    }
+  },
+  "子宫内膜异位史": {
+    "mapping": {
+      "有": 1
+    },
+    "categories": [
+      "有"
+    ],
+    "descriptions": {
+      "有": "子宫内膜异位症，腺肌病"
+    }
+  },
+  "妊娠并发症史": {
+    "mapping": {
+      "有": 1
+    },
+    "categories": [
+      "有"
+    ],
+    "descriptions": {
+      "有": "异位妊娠，葡萄胎"
+    }
+  },
+  "多囊卵巢综合征史": {
+    "mapping": {
+      "有": 1
+    },
+    "categories": [
+      "有"
+    ],
+    "descriptions": {
+      "有": "PCOS，多囊卵巢"
+    }
+  }
+}
