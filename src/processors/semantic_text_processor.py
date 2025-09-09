@@ -13,8 +13,6 @@ import pandas as pd
 from typing import Dict, Any, Optional, Tuple, List
 from tqdm import tqdm
 from sentence_transformers import SentenceTransformer
-import torch
-from transformers import AutoTokenizer, AutoModelForCausalLM
 
 import sys
 import os
@@ -43,11 +41,6 @@ class SemanticTextProcessor(BaseProcessor):
         self.model = None
         self._model_loaded = False
         
-        # Qwen模型相关属性
-        self.qwen_model = None
-        self.qwen_tokenizer = None
-        self._qwen_model_loaded = False
-        
         self.category_mappings: Dict[str, Dict[str, Dict[str, str]]] = {}
         self.encoding_maps: Dict[str, Dict[str, int]] = {}
         self.encoding_info: Dict[str, Dict[str, Any]] = {}
@@ -68,197 +61,12 @@ class SemanticTextProcessor(BaseProcessor):
                 self.logger.log_error(f"{self.processor_name}: 语义模型加载失败: {e}", exc_info=True)
                 self.model = None
     
-    def _load_qwen_model(self):
-        """Load the Qwen model if not already loaded."""
-        if not self._qwen_model_loaded:
-            try:
-                from config.settings import SEMANTIC_CONFIG
-                
-                if not SEMANTIC_CONFIG.get('use_qwen_model', False):
-                    self.logger.log_info(f"{self.processor_name}: Qwen模型未启用")
-                    return
-                
-                model_path = SEMANTIC_CONFIG.get('qwen_model_path', '/path/to/qwen-7b-chat')
-                device = SEMANTIC_CONFIG.get('qwen_device', 'cuda')
-                
-                if not os.path.exists(model_path):
-                    self.logger.log_error(f"{self.processor_name}: Qwen模型路径不存在: {model_path}")
-                    return
-                
-                self.logger.log_info(f"{self.processor_name}: 加载Qwen模型: {model_path}")
-                
-                # 加载tokenizer
-                self.qwen_tokenizer = AutoTokenizer.from_pretrained(
-                    model_path, 
-                    trust_remote_code=True
-                )
-                
-                # 加载模型
-                self.qwen_model = AutoModelForCausalLM.from_pretrained(
-                    model_path,
-                    torch_dtype=torch.float16 if device == 'cuda' else torch.float32,
-                    device_map=device if device == 'cuda' else None,
-                    trust_remote_code=True
-                )
-                
-                if device == 'cpu':
-                    self.qwen_model = self.qwen_model.to(device)
-                
-                self._qwen_model_loaded = True
-                self.logger.log_info(f"{self.processor_name}: Qwen模型加载完成")
-                
-            except Exception as e:
-                self.logger.log_error(f"{self.processor_name}: Qwen模型加载失败: {e}", exc_info=True)
-                self.qwen_model = None
-                self.qwen_tokenizer = None
-    
-    def _create_classification_prompt(self, text: str, category_descriptions: Dict[str, str]) -> str:
-        """
-        创建用于Qwen模型的分类提示词
-        
-        Args:
-            text: 待分类的文本
-            category_descriptions: 类别描述字典
-            
-        Returns:
-            格式化的提示词
-        """
-        categories_list = []
-        for category, description in category_descriptions.items():
-            categories_list.append(f"- {category}: {description}")
-        
-        categories_text = "\n".join(categories_list)
-        
-        prompt = f"""你是一个专业的医学文本分类专家。请根据给定的医学检查报告文本，从以下类别中选择最匹配的类别。
-
-待分类的医学文本：
-{text}
-
-可选择的类别及其描述：
-{categories_text}
-
-请仔细分析文本内容，选择最符合的类别。你的回答应该严格按照以下格式：
-类别: [选择的类别名称]
-置信度: [0.0-1.0之间的数字，表示你对这个分类的置信程度]
-理由: [简要说明选择这个类别的理由]
-
-请确保：
-1. 类别名称必须完全匹配上述列表中的某个类别
-2. 置信度是一个0.0到1.0之间的数字
-3. 理由要简洁明了"""
-        
-        return prompt
-    
-    def _parse_qwen_response(self, response: str, category_descriptions: Dict[str, str]) -> Tuple[str, float, Dict[str, float]]:
-        """
-        解析Qwen模型的响应
-        
-        Args:
-            response: Qwen模型的原始响应
-            category_descriptions: 类别描述字典
-            
-        Returns:
-            tuple: (最佳匹配的类别, 置信度, 所有类别的置信度字典)
-        """
-        try:
-            # 提取类别
-            category = ""
-            confidence = 0.0
-            
-            lines = response.strip().split('\n')
-            for line in lines:
-                line = line.strip()
-                if line.startswith('类别:'):
-                    category = line.replace('类别:', '').strip()
-                elif line.startswith('置信度:'):
-                    try:
-                        confidence = float(line.replace('置信度:', '').strip())
-                    except ValueError:
-                        confidence = 0.0
-            
-            # 验证类别是否在有效列表中
-            if category not in category_descriptions:
-                self.logger.log_warning(f"{self.processor_name}: Qwen返回的类别 '{category}' 不在有效列表中")
-                return "", 0.0, {}
-            
-            # 创建所有类别的置信度字典（这里简化处理，只返回最佳匹配的置信度）
-            similarities = {cat: 0.0 for cat in category_descriptions.keys()}
-            similarities[category] = confidence
-            
-            return category, confidence, similarities
-            
-        except Exception as e:
-            self.logger.log_error(f"{self.processor_name}: 解析Qwen响应失败: {e}")
-            return "", 0.0, {}
-    
-    def _classify_with_qwen(self, text: str, category_descriptions: Dict[str, str]) -> Tuple[str, float, Dict[str, float]]:
-        """
-        使用Qwen模型进行文本分类
-        
-        Args:
-            text: 待分类的文本
-            category_descriptions: 类别描述字典
-            
-        Returns:
-            tuple: (最佳匹配的类别, 置信度, 所有类别的置信度字典)
-        """
-        if not self._qwen_model_loaded:
-            self._load_qwen_model()
-        
-        if self.qwen_model is None or self.qwen_tokenizer is None:
-            self.logger.log_error(f"{self.processor_name}: Qwen模型未正确加载")
-            return "", 0.0, {}
-        
-        try:
-            from config.settings import SEMANTIC_CONFIG
-            
-            # 创建提示词
-            prompt = self._create_classification_prompt(text, category_descriptions)
-            
-            # 编码输入
-            inputs = self.qwen_tokenizer.encode(prompt, return_tensors="pt")
-            if torch.cuda.is_available() and SEMANTIC_CONFIG.get('qwen_device', 'cuda') == 'cuda':
-                inputs = inputs.cuda()
-            
-            # 生成响应
-            with torch.no_grad():
-                outputs = self.qwen_model.generate(
-                    inputs,
-                    max_length=SEMANTIC_CONFIG.get('qwen_max_length', 2048),
-                    temperature=SEMANTIC_CONFIG.get('qwen_temperature', 0.1),
-                    top_p=SEMANTIC_CONFIG.get('qwen_top_p', 0.9),
-                    do_sample=True,
-                    pad_token_id=self.qwen_tokenizer.eos_token_id
-                )
-            
-            # 解码响应
-            response = self.qwen_tokenizer.decode(outputs[0], skip_special_tokens=True)
-            
-            # 提取新生成的部分（去掉原始提示词）
-            if prompt in response:
-                response = response.split(prompt)[-1].strip()
-            
-            self.logger.log_info(f"{self.processor_name}: Qwen原始响应: {response}")
-            
-            # 解析响应
-            return self._parse_qwen_response(response, category_descriptions)
-            
-        except Exception as e:
-            self.logger.log_error(f"{self.processor_name}: Qwen模型推理失败: {e}", exc_info=True)
-            return "", 0.0, {}
-    
     def get_processor_config(self) -> Dict[str, Any]:
         """Get processor-specific configuration."""
-        from config.settings import SEMANTIC_CONFIG
-        
         return {
             'processor_type': 'semantic_text',
             'similarity_threshold': self.similarity_threshold,
             'model_loaded': self._model_loaded,
-            'qwen_model_loaded': self._qwen_model_loaded,
-            'use_qwen_model': SEMANTIC_CONFIG.get('use_qwen_model', False),
-            'qwen_model_path': SEMANTIC_CONFIG.get('qwen_model_path', ''),
-            'fallback_enabled': SEMANTIC_CONFIG.get('fallback_to_sentence_transformer', True),
             'slash_categories': SLASH_CATEGORIES
         }
     
@@ -303,63 +111,18 @@ class SemanticTextProcessor(BaseProcessor):
         """
         根据相似度对文本进行分类 (from original script lines 323-348)
         
-        现在支持两种模式：
-        1. Qwen模型模式：使用大语言模型进行智能分类
-        2. Sentence-Transformer模式：使用传统的语义相似度计算
-        
         Args:
             text: 待分类的文本
             category_descriptions: {category: description} 格式的字典，
                                  category是类别名，description是该类别的描述文本
         
         Returns:
-            tuple: (最佳匹配的类别, 最佳匹配的相似度/置信度, 所有类别的相似度/置信度字典)
-        """
-        if not category_descriptions:
-            return "", 0.0, {}
-        
-        try:
-            from config.settings import SEMANTIC_CONFIG
-            
-            # 检查是否使用Qwen模型
-            if SEMANTIC_CONFIG.get('use_qwen_model', False):
-                self.logger.log_info(f"{self.processor_name}: 使用Qwen模型进行分类")
-                
-                # 使用Qwen模型进行分类
-                category, confidence, similarities = self._classify_with_qwen(text, category_descriptions)
-                
-                # 如果Qwen模型失败且配置了回退，则使用sentence-transformer
-                if not category and SEMANTIC_CONFIG.get('fallback_to_sentence_transformer', True):
-                    self.logger.log_warning(f"{self.processor_name}: Qwen模型分类失败，回退到sentence-transformer")
-                    return self._classify_with_sentence_transformer(text, category_descriptions)
-                
-                return category, confidence, similarities
-            else:
-                # 使用传统的sentence-transformer方法
-                return self._classify_with_sentence_transformer(text, category_descriptions)
-                
-        except Exception as e:
-            self.logger.log_error(f"{self.processor_name}: 分类过程中出现错误: {e}", exc_info=True)
-            
-            # 如果出现错误且配置了回退，则使用sentence-transformer
-            if SEMANTIC_CONFIG.get('fallback_to_sentence_transformer', True):
-                self.logger.log_warning(f"{self.processor_name}: 发生错误，回退到sentence-transformer")
-                return self._classify_with_sentence_transformer(text, category_descriptions)
-            
-            return "", 0.0, {}
-    
-    def _classify_with_sentence_transformer(self, text: str, category_descriptions: Dict[str, str]) -> Tuple[str, float, Dict[str, float]]:
-        """
-        使用sentence-transformer进行传统语义相似度分类
-        
-        Args:
-            text: 待分类的文本
-            category_descriptions: 类别描述字典
-            
-        Returns:
             tuple: (最佳匹配的类别, 最佳匹配的相似度, 所有类别的相似度字典)
         """
+
         #TODO: text是比较杂乱的 可能包含很多句话  需要进行一次双向映射针对这里的description的每一个 找到text里面的以逗号分隔的一句话 来正确得出这个text相对于这个category description的真正分数
+        if not category_descriptions:
+            return "", 0.0, {}
         
         # 计算每个类别的相似度
         similarities = {}

@@ -55,14 +55,7 @@ PROCESSING_CONFIG = {
 SEMANTIC_CONFIG = {
     'model_name': 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2',
     'batch_size': 32,
-    'max_seq_length': 512,
-    'use_qwen_model': True,  # 是否使用Qwen模型进行语义分析
-    'qwen_model_path': '/path/to/qwen-7b-chat',  # Qwen模型路径
-    'qwen_device': 'cuda',  # 设备选择：'cuda' 或 'cpu'
-    'qwen_max_length': 2048,  # 最大序列长度
-    'qwen_temperature': 0.1,  # 生成温度
-    'qwen_top_p': 0.9,  # top_p采样
-    'fallback_to_sentence_transformer': True  # 当Qwen模型失败时是否回退到sentence-transformer
+    'max_seq_length': 512
 }
 
 SLASH_CATEGORIES = ['外眼检查']
